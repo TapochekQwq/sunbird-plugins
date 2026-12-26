@@ -1,22 +1,22 @@
-# Мои плагины для Sunbird
+# My Sunbird plugins
 
-## Добавить в Sunbird
-Settings → Sunbird → добавить репозиторий, вставить:
+## Add to Sunbird
+Settings → Sunbird → add a repository and paste:
 
     TapochekQwq/sunbird-plugins
 
-| Плагин | Что делает |
+| Plugin | What it does |
 |---|---|
-| camera-mirror | Зеркалит превью твоей камеры (только для тебя). Windows x64 |
+| camera-mirror | Mirrors your own camera preview (only you see it). Windows x64 |
 
-Обновления ставятся при запуске Discord, если в Sunbird включено автообновление.
+Updates are installed when Discord starts, if auto-update is enabled in Sunbird.
 
-## Как добавить свой плагин
-Папка `plugins/<имя>/` (имя: латиница, цифры, `-`, `_`):
+## Adding a plugin
+Create a folder `plugins/<name>/` (name: letters, digits, `-`, `_`):
 
-- `plugin.json`: `description`, при необходимости `platform` и `permissions`;
-- `index.js`: код плагина без заголовка `// @`;
-- `native.c`: только если нужна DLL; в `index.js` пиши `__DLL_URL__` и `__DLL_SHA256__`.
+- `plugin.json`: `description`, plus `platform` and `permissions` if needed;
+- `index.js`: the plugin code without the `// @` header;
+- `native.c`: only if a DLL is needed; use `__DLL_URL__` and `__DLL_SHA256__` in `index.js`.
 
-Запушь в `main`, остальное сделает GitHub Actions: соберёт, поднимет версию и выложит релиз.
-Добавь строку в таблицу выше.
+Push to `main` and GitHub Actions does the rest: builds, bumps the version and publishes a release.
+Then add a row to the table above.
