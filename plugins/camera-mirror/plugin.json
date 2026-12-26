@@ -1,0 +1,5 @@
+{
+  "description": "Mirrors your own camera preview (only what you see)",
+  "platform": "windows-x86_64",
+  "permissions": ["native"]
+}

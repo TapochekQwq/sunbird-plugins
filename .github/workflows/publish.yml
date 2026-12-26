@@ -1,0 +1,20 @@
+name: publish
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+concurrency:
+  group: publish
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: sudo apt-get update && sudo apt-get install -y gcc-mingw-w64-x86-64
+      - run: python3 build.py "build-$GITHUB_RUN_NUMBER"
+      - run: gh release create "build-$GITHUB_RUN_NUMBER" dist/* --latest --title "build-$GITHUB_RUN_NUMBER" --notes "$GITHUB_SHA" --target "$GITHUB_SHA"
+        env:
+          GH_TOKEN: ${{ github.token }}
